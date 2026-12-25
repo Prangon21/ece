@@ -1,1181 +1,392 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Prangon Chowdhury — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-[data-theme="dark"] {
-  --bg:        #0e1117;
-  --bg2:       #141820;
-  --bg3:       #1c2230;
-  --border:    rgba(255,255,255,0.07);
-  --border2:   rgba(255,255,255,0.13);
-  --accent:    #e07b39;
-  --accent2:   #f4a261;
-  --text:      #edf0f7;
-  --muted:     #5c6375;
-  --muted2:    #9ba3b8;
-  --card-bg:   #141820;
-  --nav-bg:    rgba(14,17,23,0.9);
-  --badge-j:   rgba(224,123,57,0.14);
-  --badge-jt:  #e07b39;
-  --badge-c:   rgba(244,162,97,0.14);
-  --badge-ct:  #f4a261;
-  --green:     #56cfb2;
-  --shadow:    0 8px 32px rgba(0,0,0,0.45);
-  --toggle-bg: #1c2230;
-}
-[data-theme="light"] {
-  --bg:        #faf7f2;
-  --bg2:       #f3ede4;
-  --bg3:       #ede4d8;
-  --border:    rgba(180,150,110,0.18);
-  --border2:   rgba(180,150,110,0.3);
-  --accent:    #c96a2b;
-  --accent2:   #e08040;
-  --text:      #1a1410;
-  --muted:     #a08060;
-  --muted2:    #5a4535;
-  --card-bg:   #faf7f2;
-  --nav-bg:    rgba(250,247,242,0.93);
-  --badge-j:   rgba(201,106,43,0.11);
-  --badge-jt:  #c96a2b;
-  --badge-c:   rgba(224,128,64,0.11);
-  --badge-ct:  #c96a2b;
-  --green:     #2a8a6a;
-  --shadow:    0 8px 32px rgba(120,80,40,0.10);
-  --toggle-bg: #ede4d8;
-}
-
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg); color: var(--text);
-  font-family: 'Outfit', sans-serif; font-weight: 300;
-  overflow-x: hidden; line-height: 1.6;
-  transition: background 0.3s, color 0.3s;
-}
-::-webkit-scrollbar { width: 3px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
-
-/* ══════ THEME TOGGLE ══════ */
-.theme-toggle {
-  position: fixed; top: 50%; right: 1.2rem;
-  transform: translateY(-50%); z-index: 300;
-}
-.toggle-track {
-  width: 34px; height: 66px;
-  background: var(--toggle-bg); border: 1px solid var(--border2);
-  border-radius: 20px; cursor: pointer; position: relative;
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: space-between; padding: 5px; transition: background 0.3s;
-  user-select: none;
-}
-.toggle-icon { font-size: 0.78rem; line-height: 1; }
-.toggle-thumb {
-  position: absolute; width: 24px; height: 24px;
-  background: var(--accent); border-radius: 50%;
-  top: 4px; transition: top 0.35s cubic-bezier(.4,0,.2,1), background 0.3s;
-}
-[data-theme="light"] .toggle-thumb { top: calc(100% - 28px); }
-
-/* ══════ GO-TO-TOP ══════ */
-.go-top {
-  position: fixed; bottom: 2rem; right: 1.2rem; z-index: 300;
-  width: 40px; height: 40px;
-  background: var(--accent); color: #fff;
-  border: none; border-radius: 50%; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.3s, transform 0.2s, background 0.2s;
-  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
-}
-.go-top.visible { opacity: 1; pointer-events: all; }
-.go-top:hover { background: var(--accent2); transform: translateY(-2px); }
-.go-top svg { flex-shrink: 0; }
-
-/* ══════ NAV ══════ */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1rem 2.5rem;
-  background: var(--nav-bg); backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border);
-  transition: background 0.3s, padding 0.3s;
-}
-.nav-logo {
-  font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700;
-  color: var(--text); text-decoration: none;
-}
-.nav-logo span { color: var(--accent); }
-.nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
-.nav-links a {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--muted2); text-decoration: none; transition: color 0.2s;
-}
-.nav-links a:hover { color: var(--accent); }
-/* hamburger */
-.nav-hamburger {
-  display: none; flex-direction: column; gap: 5px;
-  cursor: pointer; padding: 4px; background: none; border: none;
-}
-.nav-hamburger span {
-  display: block; width: 22px; height: 2px;
-  background: var(--text); border-radius: 2px; transition: all 0.3s;
-}
-.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-hamburger.open span:nth-child(2) { opacity: 0; }
-.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-.nav-mobile {
-  display: none; position: fixed; top: 56px; left: 0; right: 0;
-  background: var(--nav-bg); backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border); z-index: 199;
-  flex-direction: column; padding: 1rem 2rem 1.5rem;
-  gap: 1.2rem;
-}
-.nav-mobile.open { display: flex; }
-.nav-mobile a {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--muted2); text-decoration: none; padding: 0.4rem 0; border-bottom: 1px solid var(--border);
-}
-.nav-mobile a:hover { color: var(--accent); }
-
-/* ══════ HERO ══════ */
-#home {
-  min-height: 100vh; display: flex; align-items: center;
-  padding: 7rem 2.5rem 5rem; max-width: 1160px; margin: 0 auto; gap: 4rem;
-}
-.hero-left { flex: 1; min-width: 0; }
-.hero-tag {
-  display: inline-flex; align-items: center; gap: 0.6rem;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 1.3rem;
-  padding: 0.32rem 0.9rem; border: 1px solid rgba(224,123,57,0.3);
-  border-radius: 100px; background: var(--badge-j);
-}
-.hero-tag::before { content: '●'; font-size: 0.42rem; animation: blink 2s infinite; }
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.25} }
-
-h1.hero-name {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(2.5rem, 5vw, 4.3rem); font-weight: 700; line-height: 1.08;
-  margin-bottom: 0.35rem; color: var(--text);
-}
-h1.hero-name em { color: var(--accent); font-style: italic; }
-.hero-field {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--accent); margin-bottom: 0.6rem;
-}
-.hero-role {
-  font-family: 'Playfair Display', serif; font-size: 1.05rem;
-  font-style: italic; color: var(--muted2); margin-bottom: 0.22rem;
-}
-.hero-inst {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.64rem;
-  color: var(--muted); letter-spacing: 0.09em; text-transform: uppercase; margin-bottom: 1.6rem;
-}
-.hero-bio {
-  font-size: 1.02rem; line-height: 1.85; color: var(--muted2);
-  max-width: 530px; margin-bottom: 1rem;
-}
-.hero-bio strong { color: var(--text); font-weight: 500; }
-.hero-ubc {
-  font-size: 0.9rem; line-height: 1.82; color: var(--muted2);
-  max-width: 530px; margin-bottom: 2.2rem;
-  padding: 0.85rem 1.15rem;
-  border-left: 2.5px solid var(--accent);
-  background: var(--badge-j); border-radius: 0 4px 4px 0;
-}
-.hero-ubc strong { color: var(--text); font-weight: 500; }
-.hero-links { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-.hero-link {
-  display: inline-flex; align-items: center; gap: 0.42rem;
-  font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 0.58rem 1.2rem; text-decoration: none; border-radius: 3px; transition: all 0.22s;
-}
-.hl-primary { background: var(--accent); color: #fff; }
-.hl-primary:hover { background: var(--accent2); }
-.hl-ghost { border: 1px solid var(--border2); color: var(--muted2); }
-.hl-ghost:hover { border-color: var(--accent); color: var(--accent); }
-
-/* ── photo ── */
-.hero-right { flex-shrink: 0; }
-.photo-container { position: relative; width: 280px; }
-.photo-label {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em;
-  text-transform: uppercase; color: var(--muted); text-align: center; margin-bottom: 0.6rem;
-}
-.photo-wrap {
-  width: 280px; height: 340px;
-  border: 1.5px solid var(--border2); border-radius: 4px; overflow: hidden;
-  position: relative; background: var(--bg3); transition: border-color 0.3s;
-}
-.photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-.photo-corner { position: absolute; width: 16px; height: 16px; border-color: var(--accent); border-style: solid; opacity: 0.65; }
-.pc-tl { top:0;left:0;border-width:2px 0 0 2px; }
-.pc-tr { top:0;right:0;border-width:2px 2px 0 0; }
-.pc-bl { bottom:0;left:0;border-width:0 0 2px 2px; }
-.pc-br { bottom:0;right:0;border-width:0 2px 2px 0; }
-.photo-badge {
-  position: absolute; bottom: -13px; right: -13px;
-  background: var(--accent); color: #fff;
-  padding: 0.7rem 0.95rem; text-align: center; border-radius: 3px;
-}
-.pb-num { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; line-height: 1; }
-.pb-txt { font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.18rem; }
-
-/* ══════ SECTIONS ══════ */
-.sec-divider { width: 100%; max-width: 1100px; margin: 0 auto; height: 1px; background: var(--border); }
-.section-wrap { max-width: 1100px; margin: 0 auto; padding: 5.5rem 2.5rem; }
-.sec-header { display: flex; align-items: baseline; gap: 1.2rem; margin-bottom: 2.8rem; }
-.sec-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 600; }
-.sec-line { flex: 1; height: 1px; background: var(--border); margin-bottom: 4px; }
-
-/* ══════ ABOUT ══════ */
-.about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 4.5rem; align-items: start; }
-.about-text p { font-size: 0.93rem; line-height: 1.9; color: var(--muted2); margin-bottom: 1rem; }
-.about-text p strong { color: var(--text); font-weight: 500; }
-.tabs-header { display: flex; border-bottom: 1px solid var(--border); margin: 1.8rem 0 1.4rem; }
-.tab-btn {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 0.5rem 1rem; color: var(--muted); cursor: pointer;
-  border: none; border-bottom: 2px solid transparent; background: none; transition: all 0.2s;
-}
-.tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
-.tab-content { display: none; }
-.tab-content.active { display: block; }
-
-/* edu card with logo */
-.edu-item {
-  padding: 1rem 0; border-bottom: 1px solid var(--border);
-  display: flex; align-items: flex-start; gap: 1rem;
-}
-.edu-logo {
-  width: 44px; height: 44px; object-fit: contain; flex-shrink: 0;
-  margin-top: 3px; opacity: 0.9; filter: var(--logo-filter, none);
-  border-radius: 4px; background: white; padding: 4px;
-}
-[data-theme="dark"] .edu-logo { background: rgba(255,255,255,0.08); }
-.edu-text {}
-.edu-degree { font-family: 'Playfair Display', serif; font-size: 0.96rem; font-weight: 600; color: var(--text); margin-bottom: 0.15rem; }
-.edu-school { font-size: 0.82rem; color: var(--muted2); margin-bottom: 0.1rem; }
-.edu-addr { font-size: 0.76rem; color: var(--muted); line-height: 1.5; margin-bottom: 0.15rem; }
-.edu-year { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--accent); letter-spacing: 0.07em; }
-
-.exp-item { padding: 0.85rem 0; border-bottom: 1px solid var(--border); }
-.exp-title { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 600; color: var(--text); }
-.exp-org { font-size: 0.82rem; color: var(--accent); margin: 0.18rem 0; }
-.exp-period { font-family: 'JetBrains Mono', monospace; font-size: 0.61rem; color: var(--muted); letter-spacing: 0.07em; margin-bottom: 0.28rem; }
-.exp-detail { font-size: 0.81rem; color: var(--muted2); line-height: 1.6; }
-.interest-cloud { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
-.itag { display: flex; align-items: center; gap: 0.4rem; font-size: 0.88rem; color: var(--muted2); }
-
-.skills-panel {}
-.skill-group { margin-bottom: 1.5rem; }
-.skill-group-label { font-family: 'JetBrains Mono', monospace; font-size: 0.59rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem; }
-.skill-cloud { display: flex; flex-wrap: wrap; gap: 0.42rem; }
-.stag {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.04em;
-  padding: 0.27rem 0.72rem; border: 1px solid var(--border2); color: var(--muted2);
-  border-radius: 100px; transition: all 0.2s; cursor: default;
-}
-.stag:hover { border-color: var(--accent); color: var(--accent); background: var(--badge-j); }
-
-/* ══════ PUBLICATIONS ══════ */
-.pub-filters { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
-.pf-btn {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
-  padding: 0.36rem 0.95rem; border: 1px solid var(--border2); color: var(--muted2); cursor: pointer;
-  background: none; border-radius: 2px; transition: all 0.2s;
-}
-.pf-btn.active, .pf-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-.pub-grid { display: flex; flex-direction: column; gap: 0.85rem; }
-.pub-card {
-  background: var(--card-bg); border: 1px solid var(--border);
-  padding: 1.3rem 1.6rem;
-  display: grid; grid-template-columns: 58px 1fr auto;
-  gap: 1.2rem; align-items: start;
-  transition: border-color 0.22s, transform 0.2s;
-}
-.pub-card:hover { border-color: var(--accent); transform: translateX(4px); box-shadow: var(--shadow); }
-.pub-year { font-family: 'JetBrains Mono', monospace; font-size: 0.63rem; color: var(--muted); padding-top: 3px; text-align: right; }
-.pub-type-badge {
-  display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.55rem;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 0.15rem 0.55rem; border-radius: 100px; margin-bottom: 0.42rem;
-}
-.badge-journal    { background: var(--badge-j);              color: var(--badge-jt); }
-.badge-conference { background: var(--badge-c);              color: var(--badge-ct); }
-.badge-thesis     { background: rgba(86,207,178,0.12);       color: var(--green); }
-.pub-title { font-family: 'Playfair Display', serif; font-size: 0.99rem; font-weight: 600; line-height: 1.32; margin-bottom: 0.36rem; color: var(--text); }
-.pub-authors { font-size: 0.79rem; color: var(--muted2); margin-bottom: 0.3rem; line-height: 1.5; }
-.pub-authors strong { color: var(--accent); font-weight: 500; }
-.pub-venue { font-size: 0.79rem; font-style: italic; color: var(--muted); line-height: 1.5; }
-.pub-if {
-  display: inline-flex; align-items: center;
-  font-family: 'JetBrains Mono', monospace; font-size: 0.55rem;
-  padding: 0.12rem 0.48rem; background: rgba(86,207,178,0.12); color: var(--green);
-  border-radius: 100px; margin-left: 0.38rem; vertical-align: middle; white-space: nowrap;
-}
-.pub-actions { display: flex; flex-direction: column; gap: 0.38rem; min-width: 64px; }
-.pub-btn {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.57rem; color: var(--accent);
-  text-decoration: none; padding: 0.33rem 0.7rem;
-  border: 1px solid rgba(224,123,57,0.3); border-radius: 2px;
-  white-space: nowrap; transition: all 0.2s; display: inline-block; text-align: center;
-}
-.pub-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
-.pub-btn.disabled { opacity: 0.4; cursor: default; pointer-events: none; }
-
-/* ══════ TRAINING ══════ */
-.training-card {
-  background: var(--bg3); border: 1px solid var(--border);
-  border-left: 3px solid var(--accent); padding: 2rem;
-}
-.tc-title { font-family: 'Playfair Display', serif; font-size: 1.12rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
-.tc-org { font-size: 0.84rem; color: var(--accent); margin-bottom: 0.18rem; }
-.tc-period { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--muted); letter-spacing: 0.07em; margin-bottom: 0.55rem; }
-.tc-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.58rem; padding: 0.18rem 0.6rem; background: rgba(244,162,97,0.12); color: var(--accent2); border-radius: 100px; margin-bottom: 0.95rem; }
-.tc-bullet { font-size: 0.84rem; color: var(--muted2); padding-left: 1.1rem; position: relative; line-height: 1.6; margin-bottom: 0.35rem; }
-.tc-bullet::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 0.67rem; top: 4px; }
-
-/* ══════ CONTACT ══════ */
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: start; }
-.contact-intro p { font-size: 0.94rem; line-height: 1.9; color: var(--muted2); margin-bottom: 1.8rem; }
-.social-links { display: flex; flex-direction: column; gap: 0.8rem; }
-.social-link {
-  display: flex; align-items: center; gap: 0.9rem;
-  padding: 0.85rem 1.1rem; background: var(--bg2); border: 1px solid var(--border);
-  text-decoration: none; color: var(--muted2); transition: all 0.22s; border-radius: 3px;
-}
-.social-link:hover { border-color: var(--accent); color: var(--text); }
-.social-link:hover .sl-icon { color: var(--accent); }
-.sl-icon { color: var(--muted); transition: color 0.2s; flex-shrink: 0; }
-.sl-info { flex: 1; }
-.sl-label { font-family: 'JetBrains Mono', monospace; font-size: 0.57rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.16rem; }
-.sl-val { font-size: 0.85rem; }
-.contact-form { display: flex; flex-direction: column; gap: 0.85rem; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
-.field { display: flex; flex-direction: column; gap: 0.36rem; }
-.field label { font-family: 'JetBrains Mono', monospace; font-size: 0.59rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-.field input, .field textarea {
-  background: var(--bg2); border: 1px solid var(--border2);
-  padding: 0.72rem 0.95rem; font-family: 'Outfit', sans-serif; font-size: 0.88rem;
-  color: var(--text); outline: none; transition: border-color 0.2s; resize: none; border-radius: 3px;
-}
-.field input:focus, .field textarea:focus { border-color: var(--accent); }
-.field textarea { min-height: 115px; }
-.send-btn {
-  font-family: 'JetBrains Mono', monospace; font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase;
-  padding: 0.8rem 1.8rem; background: var(--accent); color: #fff; border: none;
-  cursor: pointer; transition: all 0.22s; border-radius: 3px; display: flex; align-items: center; gap: 0.5rem;
-}
-.send-btn:hover { background: var(--accent2); }
-.send-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.form-status { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; padding: 0.6rem 0.9rem; border-radius: 3px; display: none; }
-.form-status.success { background: rgba(86,207,178,0.12); color: var(--green); border: 1px solid rgba(86,207,178,0.3); display: block; }
-.form-status.error { background: rgba(224,80,80,0.1); color: #e05050; border: 1px solid rgba(224,80,80,0.25); display: block; }
-
-/* ══════ FOOTER ══════ */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 1.8rem 2.5rem;
-  display: flex; justify-content: space-between; align-items: center;
-  font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; color: var(--muted);
-  max-width: 1100px; margin: 0 auto;
-}
-
-/* ══════ ANIMATIONS ══════ */
-@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
-.hero-left>*{animation:fadeUp .55s ease both}
-.hero-tag   {animation-delay:.05s}
-h1.hero-name{animation-delay:.13s}
-.hero-field {animation-delay:.18s}
-.hero-role  {animation-delay:.22s}
-.hero-inst  {animation-delay:.27s}
-.hero-bio   {animation-delay:.32s}
-.hero-ubc   {animation-delay:.37s}
-.hero-links {animation-delay:.43s}
-.hero-right {animation:fadeUp .75s .25s ease both}
-
-/* ══════ RESPONSIVE ══════ */
-@media (max-width: 768px) {
-  /* nav */
-  nav { padding: 0.85rem 1.2rem; }
-  .nav-links { display: none; }
-  .nav-hamburger { display: flex; }
-
-  /* theme toggle — move to bottom left on mobile */
-  .theme-toggle { top: auto; bottom: 5.5rem; right: 1rem; transform: none; }
-  .go-top { bottom: 1.5rem; right: 1rem; }
-
-  /* hero */
-  #home {
-    flex-direction: column; align-items: flex-start;
-    padding: 6.5rem 1.2rem 3.5rem; gap: 2.5rem; min-height: auto;
-  }
-  h1.hero-name { font-size: clamp(2.1rem, 8vw, 3rem); }
-  .hero-bio, .hero-ubc { max-width: 100%; }
-  .hero-right { width: 100%; display: flex; justify-content: center; }
-  .photo-container, .photo-wrap { width: 200px; height: 250px; }
-  .photo-badge { bottom: -10px; right: -10px; }
-
-  /* sections */
-  .section-wrap { padding: 3.5rem 1.2rem; }
-  .sec-header { margin-bottom: 2rem; }
-
-  /* about grid */
-  .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
-
-  /* edu item on mobile */
-  .edu-item { flex-direction: row; gap: 0.8rem; }
-  .edu-logo { width: 36px; height: 36px; }
-
-  /* pub card */
-  .pub-card { grid-template-columns: 1fr; gap: 0.6rem; padding: 1rem 1.2rem; }
-  .pub-year { text-align: left; }
-  .pub-actions { flex-direction: row; flex-wrap: wrap; }
-
-  /* contact */
-  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
-  .form-row { grid-template-columns: 1fr; }
-
-  /* footer */
-  footer { flex-direction: column; gap: 0.4rem; text-align: center; padding: 1.4rem 1.2rem; }
-}
-
-@media (max-width: 480px) {
-  h1.hero-name { font-size: 2rem; }
-  .hero-tag { font-size: 0.58rem; }
-  .pub-card { padding: 0.9rem 1rem; }
-  .pub-title { font-size: 0.92rem; }
-  .sec-title { font-size: 1.6rem; }
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prangon Chowdhury · Power systems research, UBC</title>
+<meta name="description" content="Prangon Chowdhury is a graduate student in Electrical and Computer Engineering at the University of British Columbia, working on power electronics, power system dynamics and electromagnetic transients.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- THEME TOGGLE -->
-<div class="theme-toggle">
-  <div class="toggle-track" onclick="toggleTheme()" title="Toggle light/dark">
-    <span class="toggle-icon">☀️</span>
-    <div class="toggle-thumb"></div>
-    <span class="toggle-icon">🌙</span>
+<div class="page">
+
+<header class="margin" aria-label="Profile">
+  <div class="id">
+    <img class="portrait" src="photo.jpg?v=2" alt="Portrait of Prangon Chowdhury" width="1200" height="1600" onerror="this.remove()">
+    <div>
+      <h1>Prangon Chowdhury</h1>
+      <p class="role">Graduate student, Electrical and Computer Engineering</p>
+      <address>Electric Power and Energy Systems<br>The University of British Columbia<br>2332 Main Mall, Kaiser 3085<br>Vancouver, BC, V6T 1Z4 Canada</address>
+    </div>
   </div>
-</div>
 
-<!-- GO TO TOP -->
-<button class="go-top" id="goTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">
-  <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-    <path d="M5 15l7-7 7 7"/>
-  </svg>
-</button>
+  <nav class="toc" aria-label="Sections">
+    <ol>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#training">Training &amp; courses</a></li>
+      <li><a href="#service">Peer review</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
 
-<!-- NAV -->
-<nav>
-  <a href="#home" class="nav-logo">Prangon <span>Chowdhury</span></a>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#publications">Publications</a></li>
-    <li><a href="#training">Training</a></li>
-    <li><a href="#contact">Contact</a></li>
+  <table class="glance">
+    <caption>At a glance</caption>
+    <tbody>
+      <tr><th scope="row">Journal articles</th><td>20</td></tr>
+      <tr><th scope="row">Conference papers</th><td>4</td></tr>
+      <tr><th scope="row">First-author papers</th><td>10</td></tr>
+      <tr><th scope="row">Citations (Nov 2026)</th><td>872</td></tr>
+      <tr><th scope="row"><i>h</i>-index</th><td>13</td></tr>
+      <tr><th scope="row">Journals reviewed for</th><td>23</td></tr>
+    </tbody>
+  </table>
+
+  <ul class="links">
+    <li><a href="mailto:prangon@ece.ubc.ca">prangon@ece.ubc.ca</a></li>
+    <li><a href="https://scholar.google.com/citations?user=YOqfydcAAAAJ&amp;hl=en">Google Scholar</a></li>
+    <li><a href="https://www.linkedin.com/in/prangonchy-aust/">LinkedIn</a></li>
+    <li><a href="https://orcid.org/0009-0004-1394-2993">ORCID</a></li>
+    <li><a href="https://www.scopus.com/authid/detail.uri?authorId=59011644700">Scopus</a></li>
+    <li><a href="https://www.researchgate.net/profile/Prangon-Chowdhury-2">ResearchGate</a></li>
+    <li><a href="cv.pdf">CV (PDF)</a></li>
   </ul>
-  <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-<div class="nav-mobile" id="navMobile">
-  <a href="#about"        onclick="closeMenu()">About</a>
-  <a href="#publications" onclick="closeMenu()">Publications</a>
-  <a href="#training"     onclick="closeMenu()">Training</a>
-  <a href="#contact"      onclick="closeMenu()">Contact</a>
-</div>
+</header>
 
-<!-- ══ HERO ══ -->
-<section id="home">
-  <div class="hero-left">
-    <div class="hero-tag"></div>
-    <h1 class="hero-name">Prangon <em>Chowdhury</em></h1>
+<main id="main">
 
-    <p class="hero-role">Research Assistant</p>
-    <p class="hero-inst">Ahsanullah University of Science &amp; Technology, Dhaka 1208, Bangladesh</p>
-    <p class="hero-bio">
-      I design <strong>electric power systems</strong> at the convergence of power electronics, control theory, and sustainable energy — developing the technologies and infrastructure that will power a cleaner, decarbonized world.
-    </p>
-    <div class="hero-ubc">
-      I will be an incoming Graduate Student in the <strong>Electric Power and Energy Systems</strong> group at <strong>The University of British Columbia</strong> under the supervision of <strong>Professor Juri Jatskevich</strong>.
-    </div>
-    <div class="hero-links">
-      <a href="https://scholar.google.com/citations?user=YOqfydcAAAAJ&hl=en&oi=ao" target="_blank" class="hero-link hl-primary">
-        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
-        Google Scholar
-      </a>
-      <a href="https://www.linkedin.com/in/prangonchy-aust/" target="_blank" class="hero-link hl-ghost">
-        <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-        LinkedIn
-      </a>
-      <a href="mailto:prangon.aust@gmail.com" class="hero-link hl-ghost">
-        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-        Email Me
-      </a>
-    </div>
-  </div>
-
-  <div class="hero-right">
-    <div class="photo-container">
-      <div class="photo-wrap">
-        <div class="photo-corner pc-tl"></div>
-        <div class="photo-corner pc-tr"></div>
-        <div class="photo-corner pc-bl"></div>
-        <div class="photo-corner pc-br"></div>
-        <img src="https://scholar.googleusercontent.com/citations?view_op=medium_photo&user=YOqfydcAAAAJ&citpid=46"
-          alt="Prangon Chowdhury"
-          onerror="this.style.display='none';document.getElementById('photo-fb').style.display='flex';">
-        <div id="photo-fb" style="display:none;width:100%;height:100%;flex-direction:column;align-items:center;justify-content:center;gap:0.8rem;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:0.67rem;text-align:center;padding:1rem;">
-          <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-          Prangon Chowdhury
-        </div>
-      </div>
-    </div>
+<section id="about" class="lead">
+  <p class="statement">I work on how power-electronic converters behave inside power systems: their dynamics, and how to model them efficiently so that simulations run faster</p>
+  <div class="prose">
+    <p>Since September 2026, I have been a graduate student in Electrical and Computer Engineering at UBC, in the Electric Power and Energy Systems group supervised by <a href="https://ece.ubc.ca/juri-jatskevich/">Professor Juri Jatskevich</a>. Before that, I completed a BSc and an MSc in Electrical and Electronic Engineering at Ahsanullah University of Science and Technology (AUST) in Dhaka.</p>
   </div>
 </section>
 
-<!-- ══ ABOUT ══ -->
-<div class="sec-divider"></div>
-<div style="background:var(--bg2);">
-<div class="section-wrap" id="about">
-  <div class="sec-header">
-    <h2 class="sec-title">About Me</h2>
-    <div class="sec-line"></div>
-  </div>
-  <div class="about-grid">
-    <div class="about-text">
-      <p>
-        I am a <strong>Graduate Research Assistant</strong> in Electrical &amp; Electronic Engineering at Ahsanullah University of Science and Technology (AUST), Dhaka, Bangladesh. My work spans energy systems optimization, renewable energy integration, wireless power transfer, and power electronics.
-      </p>
+<section id="education" aria-labelledby="edu-h">
+  <h2 id="edu-h">Education</h2>
+  <table class="edu">
+    <thead><tr><th scope="col">Degree</th><th scope="col">Institution</th><th scope="col">Years</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+      <tr><td>Graduate studies, Electrical and Computer Engineering</td><td>University of British Columbia</td><td>2026 –</td><td>in progress</td></tr>
+      <tr><td>MSc, Electrical and Electronic Engineering</td><td>Ahsanullah University of Science and Technology</td><td>2024 – 2026</td><td>CGPA 3.83 / 4.00</td></tr>
+      <tr><td>BSc, Electrical and Electronic Engineering</td><td>Ahsanullah University of Science and Technology</td><td>2019 – 2023</td><td>CGPA 3.657 / 4.00 (12th of 167)</td></tr>
+    </tbody>
+  </table>
+</section>
 
-      <div class="about-tabs">
-        <div class="tabs-header">
-          <button class="tab-btn active" onclick="switchTab('edu',this)">Education</button>
-          <button class="tab-btn" onclick="switchTab('exp',this)">Experience</button>
-          <button class="tab-btn" onclick="switchTab('interests',this)">Interests</button>
-        </div>
-
-        <div class="tab-content active" id="tab-edu">
-          <div class="edu-item">
-            <img class="edu-logo" src="https://aust.edu/images/aust_logo.svg" alt="AUST" onerror="this.style.display='none'">
-            <div class="edu-text">
-              <div class="edu-degree">Master of Science in Electrical &amp; Electronic Engineering</div>
-              <div class="edu-school">Ahsanullah University of Science and Technology</div>
-              <div class="edu-addr">141 &amp; 142, Love Road, Tejgaon Industrial Area, Dhaka-1208, Bangladesh</div>
-              <div class="edu-year">March 2024 – April 2026</div>
-            </div>
-          </div>
-          <div class="edu-item">
-            <img class="edu-logo" src="https://aust.edu/images/aust_logo.svg" alt="AUST" onerror="this.style.display='none'">
-            <div class="edu-text">
-              <div class="edu-degree">Bachelor of Science in Electrical &amp; Electronic Engineering</div>
-              <div class="edu-school">Ahsanullah University of Science and Technology</div>
-              <div class="edu-addr">141 &amp; 142, Love Road, Tejgaon Industrial Area, Dhaka-1208, Bangladesh</div>
-              <div class="edu-year">July 2019 – November 2023</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="tab-content" id="tab-exp">
-          <div class="exp-item">
-            <div class="exp-title">Research Assistant</div>
-            <div class="exp-org">Ahsanullah University of Science and Technology (AUST)</div>
-            <div class="exp-period">June 2025 – Present</div>
-            <div class="exp-detail">Project: Performance Enhancement of the Modern Hybrid Electric Vehicle (ID: AIRG/2024/EEE/06/19)</div>
-
-          </div>
-          <div class="exp-item">
-            <div class="exp-title">Research Assistant</div>
-            <div class="exp-org">Brac University</div>
-            <div class="exp-period">February 2025 – August 2025</div>
-            <div class="exp-detail">Project: Developing Demand Side Management Techniques for Commercial Consumers</div>
-          </div>
-          <div class="exp-item">
-            <div class="exp-title">Journal Reviewer</div>
-            <div class="exp-org">Elsevier · Springer Nature · Nature Portfolio · Sage · Tech Science Press</div>
-            <div class="exp-period">2025 – Present</div>
-            <div class="exp-detail">Active reviewer for 20+ international journals across energy, electrical engineering, and sustainability.</div>
-          </div>
-        </div>
-
-        <div class="tab-content" id="tab-interests">
-          <p style="font-size:0.88rem;color:var(--muted2);margin:0.8rem 0 1rem;line-height:1.8;">Beyond academia:</p>
-          <div class="interest-cloud">
-            <div class="itag">📷 Photography</div>
-            <div class="itag">🎵 Music</div>
-            <div class="itag">⚽ Football</div>
-            <div class="itag">🎬 Movies</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-
-
-    <div class="skills-panel">
-	
-      <div class="skill-group">
-        <div class="skill-group-label">Research Areas</div>
-        <div class="skill-cloud">
-          <span class="stag">Electromagnetic transients</span>
-          <span class="stag">Microgrids and renewable energy systems</span>
-          <span class="stag">Electrical machine modeling and control</span>
-          <span class="stag">Real-time and offline power system simulation</span>
-          <span class="stag">Converter-interfaced energy systems</span>
-        </div>
-	  </div>
-    </div>
-  </div>
-</div>
-</div>
-
-<!-- ══ PUBLICATIONS ══ -->
-<div class="sec-divider"></div>
-<div style="background:var(--bg);">
-<div class="section-wrap" id="publications">
-  <div class="sec-header">
-    <h2 class="sec-title">Publications</h2>
-    <div class="sec-line"></div>
-  </div>
-  <div class="pub-filters">
-    <button class="pf-btn active" onclick="filterPubs('all',this)">All (22)</button>
-    <button class="pf-btn" onclick="filterPubs('journal',this)">Journals (18)</button>
-    <button class="pf-btn" onclick="filterPubs('conference',this)">Conference (4)</button>
-    <button class="pf-btn" onclick="filterPubs('thesis',this)">Thesis (2)</button>
-  </div>
-  <div class="pub-grid">
-
-    <!-- ── 2026 ── -->
-	
-		
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">May 2026</div>
+<section id="experience" aria-labelledby="exp-h">
+  <h2 id="exp-h">Experience</h2>
+  <ol class="timeline">
+    <li>
+      <p class="when">Sep 2026 – Present</p>
       <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Transforming sustainable energy through microgrids: Bangladesh perspectives</div>
-        <div class="pub-authors">Md Kawsar Hossain, Abu Saleh Molla, <strong>Prangon Chowdhury</strong>, Faysal Amin Tanvir, Omar Farrok </div>
-        <div class="pub-venue">Energy Conversion and Management: X, Elsevier · Volume 30, May 2026, Article 101585 <span class="pub-if">IF 7.6 · CiteScore 11.3</span></div>
+        <h3>Graduate Research Assistant</h3>
+        <p class="where">Electrical and Computer Engineering, University of British Columbia<br>Supervisor: Professor Juri Jatskevich</p>
       </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.ecmx.2026.101585" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.ecmx.2026.101585" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-	
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">May 2026</div>
+    </li>
+    <li>
+      <p class="when">Jan 2027 – Present</p>
       <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Navigating towards efuel: A scientometric insight into the application of membrane reactors</div>
-        <div class="pub-authors">Rahbaar Yeassin, <strong>Prangon Chowdhury</strong>, Prithibi Das, Ephraim Bonah Agyekum, Omar Farrok, Pankaj Kumar</div>
-        <div class="pub-venue">Energy Conversion and Management: X, Elsevier · Volume 30, May 2026, Article 101545 <span class="pub-if">IF 7.6 · CiteScore 11.3</span></div>
+        <h3>Graduate Teaching Assistant</h3>
+        <p class="where">University of British Columbia</p>
+        <p>ELEC 344: Applied Electronics and Electromechanics, Department of Electrical and Computer Engineering.</p>
+        <p>PHYS 319: Electronics Laboratory, Department of Physics and Astronomy.</p>
       </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.ecmx.2026.101545" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.ecmx.2026.101545" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-	
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">April 2026</div>
+    </li>
+    <li>
+      <p class="when">Jan 2027 – Present</p>
       <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Battery management in electric vehicles: Advancements, charging standards, and associated challenges</div>
-        <div class="pub-authors">Shameem Hasan, Abdullah Al-Muiz Upam, Mejbaul Haque, <strong>Prangon Chowdhury</strong>, Abidur Rahman, Omar Farrok</div>
-        <div class="pub-venue">Journal of Energy Storage, Elsevier · Volume 154, Part C, April 2026, Article 121309 <span class="pub-if">IF 9.8 · CiteScore 13.3</span></div>
+        <h3>Overnight Maintenance Crew Member (part-time)</h3>
+        <p class="where">McDonald’s Restaurants of Canada, Vancouver</p>
       </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.est.2026.121309" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.est.2026.121309" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Jan 2026</div>
+    </li>
+    <li>
+      <p class="when">Jun 2025 – Aug 2026</p>
       <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Grid-connected inverter for photovoltaic energy harvesting: Advances in topologies and control techniques</div>
-        <div class="pub-authors">Md. Kawsar Hossain, <strong>Prangon Chowdhury</strong>, Iffat Nowshin, Md. Rabiul Islam, Abdullah Al-Hysam, Omar Farrok</div>
-        <div class="pub-venue">Energy Conversion and Management: X, Elsevier · Volume 29, January 2026, Article 101422 <span class="pub-if">IF 7.6 · CiteScore 11.3</span></div>
+        <h3>Research Assistant</h3>
+        <p class="where">Electrical and Electronic Engineering, AUST<br>Supervisor: Professor Omar Farrok</p>
+        <p>Performance of hybrid electric vehicles. Built a co-optimization model linking fuel-cell and motor efficiency through a shared parameter, to cut hydrogen use and battery stress [2]. Mentored undergraduate thesis students.</p>
       </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.ecmx.2025.101422" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.ecmx.2025.101422" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-	
-
-    <!-- ── 2025 ── -->
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Nov 2025</div>
+    </li>
+    <li>
+      <p class="when">Feb 2025 – Aug 2025</p>
       <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Molten salt reactor neutronics and fuel cycle – review of advancements and potential future research directions</div>
-        <div class="pub-authors">Ephraim Bonah Agyekum, Flavio Odoi-Yorke, Tariq Alkhrissat, Farhan Lafta Rashid, Mehdi Jahangiri, <strong>Prangon Chowdhury</strong>, Ahmed K. Hussein</div>
-        <div class="pub-venue">Energy Exploration &amp; Exploitation, Sage Journals · Volume 43, Issue 6, November 2025 <span class="pub-if">IF 1.6 · CiteScore 4.9</span></div>
+        <h3>Research Assistant</h3>
+        <p class="where">BSRM School of Engineering, BRAC University<br>Supervisor: Professor Tareq Aziz</p>
+        <p>Demand-side management for commercial consumers. Developed an adaptive peak-shaving controller and a battery sizing method for commercial buildings [1].</p>
       </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1177/01445987251398017" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1177/01445987251398017" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Nov 2025</div>
+    </li>
+    <li>
+      <p class="when">Mar 2024 – Aug 2024</p>
       <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Economic feasibility and environmental benefits of green hydrogen production in Southeast Asia using solar and wind energy</div>
-        <div class="pub-authors"><strong>Prangon Chowdhury</strong>, Prithibi Das, Rahbaar Yeassin, Ephraim Bonah Agyekum, Tariq Alkhrissat, Omar Farrok</div>
-        <div class="pub-venue">Gas Science and Engineering, Elsevier · Volume 143, November 2025, Article 205741 <span class="pub-if">IF 5.5 · CiteScore 12.1</span></div>
+        <h3>Research Assistant (remote)</h3>
+        <p class="where">with Mr. Nahid-Ur-Rahman Chowdhury, AUST</p>
+        <p>Hybrid renewable systems for rural electrification and Bangladesh’s energy transition [11], [20], [22].</p>
       </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.jgsce.2025.205741" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.jgsce.2025.205741" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
+    </li>
+  </ol>
+</section>
 
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Oct 2025</div>
-      <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Wireless charging for electric vehicles: A review on environmental, health, technical, and policy landscape</div>
-        <div class="pub-authors"><strong>Prangon Chowdhury</strong>, Md. Moinul Alom Shovon, Rahbaar Yeassin, Omar Farrok</div>
-        <div class="pub-venue">Energy Conversion and Management: X, Elsevier · Volume 28, October 2025, Article 101363 <span class="pub-if">IF 7.6 · CiteScore 11.3</span></div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.ecmx.2025.101363" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.ecmx.2025.101363" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Oct 2025</div>
-      <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Towards efficient energy management systems for electric vehicles: advances in control techniques and applications</div>
-        <div class="pub-authors">Ferdous S. Azad, Abidur Rahman, Surajit Das Barman, <strong>Prangon Chowdhury</strong>, Md Sawkat Ali, Omar Farrok</div>
-        <div class="pub-venue">Energy Conversion and Management: X, Elsevier · Volume 28, October 2025, Article 101326 <span class="pub-if">IF 7.6 · CiteScore 11.3</span></div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.ecmx.2025.101326" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.ecmx.2025.101326" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Sep 2025</div>
-      <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Power sector transformation in Bangladesh: Paving the pathways towards sustainable development</div>
-        <div class="pub-authors"><strong>Prangon Chowdhury</strong>, Tasniah Islam, Israt Jahan Tasmia, Nahid-Ur-Rahman Chowdhury</div>
-        <div class="pub-venue">Energy Strategy Reviews, Elsevier · Volume 61, September 2025, Article 101829 <span class="pub-if">IF 9.9 · CiteScore 13.5</span></div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.esr.2025.101829" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.esr.2025.101829" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Jul 2025</div>
-      <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">A state-of-the-art review of electrolyte systems for vanadium redox flow battery – status of the technology, and future research directions</div>
-        <div class="pub-authors">Ephraim Bonah Agyekum, Mustafa Abdullah, Flavio Odoi-Yorke, Arman Ameen, <strong>Prangon Chowdhury</strong>, Muhammad Amir Raza, Farhan Lafta Rashid, Ahmed Kadhim Hussein</div>
-        <div class="pub-venue">Energy Conversion and Management: X, Elsevier · Volume 27, July 2025, Article 101180 <span class="pub-if">IF 7.6 · CiteScore 11.3</span></div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.ecmx.2025.101180" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.ecmx.2025.101180" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Jul 2025</div>
-      <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Investigating the nexus between radiolysis using spent nuclear fuel and hydrogen production, with environmental safety considerations – a literature review</div>
-        <div class="pub-authors">Ephraim Bonah Agyekum, Flavio Odoi-Yorke, Mustafa Abdullah, <strong>Prangon Chowdhury</strong></div>
-        <div class="pub-venue">Nuclear Engineering and Design, Elsevier · Volume 438, July 2025, Article 114048 <span class="pub-if">IF 2.1 · CiteScore 3.4</span></div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.nucengdes.2025.114048" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.nucengdes.2025.114048" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Jun 2025</div>
-      <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Exploring the potential of solar and wind-powered green hydrogen: Production, costs and environmental impacts in South Asia</div>
-        <div class="pub-authors"><strong>Prangon Chowdhury</strong>, Prithibi Das, Rahbaar Yeassin, Ephraim Bonah Agyekum, Murad Irshied Al-Maaitah, Flavio Odoi-Yorke</div>
-        <div class="pub-venue">International Journal of Hydrogen Energy, Elsevier · Volume 137, 12 June 2025, Pages 288–302 <span class="pub-if">IF 8.3 · CiteScore 13.3</span></div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.ijhydene.2025.05.100" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.ijhydene.2025.05.100" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Jun 2025</div>
-      <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Comparative performance evaluation of economic load dispatch using metaheuristic techniques: A practical case study for Bangladesh</div>
-        <div class="pub-authors">Sumaiya Janefar, <strong>Prangon Chowdhury</strong>, Rahbaar Yeassin, Mahmudul Hasan, Nahid-Ur-Rahman Chowdhury</div>
-        <div class="pub-venue">Results in Engineering, Elsevier · Volume 26, June 2025, Article 104720 <span class="pub-if">IF 7.9 · CiteScore 7.3</span></div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.rineng.2025.104720" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.rineng.2025.104720" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Apr 2025</div>
-      <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Complementarity in renewable energy sources: Insights from scientometric analysis</div>
-        <div class="pub-authors"><strong>Prangon Chowdhury</strong>, Nahid-Ur-Rahman Chowdhury, Omar Farrok</div>
-        <div class="pub-venue">Energy Conversion and Management: X, Elsevier · Volume 26, April 2025, Article 100930 <span class="pub-if">IF 7.6 · CiteScore 11.3</span></div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.ecmx.2025.100930" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.ecmx.2025.100930" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Mar 2025</div>
-      <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Techno-economic and multicriteria analysis of grid-connected energy systems for hydrogen production: A case study in Bangladesh</div>
-        <div class="pub-authors"><strong>Prangon Chowdhury</strong>, Tasniah Islam, Ephraim Bonah Agyekum</div>
-        <div class="pub-venue">International Journal of Hydrogen Energy, Elsevier · Volume 109, 14 March 2025, Pages 95–114 <span class="pub-if">IF 8.3 · CiteScore 13.3</span></div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.ijhydene.2025.02.034" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.ijhydene.2025.02.034" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Jan 2025</div>
-      <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Biomass to biofuel: Impacts and mitigation of environmental, health, and socioeconomic challenges</div>
-        <div class="pub-authors"><strong>Prangon Chowdhury</strong>, Nafisa Anjum Mahi, Rahbaar Yeassin, Nahid-Ur-Rahman Chowdhury, Omar Farrok</div>
-        <div class="pub-venue">Energy Conversion and Management: X (Special Issue), Elsevier · Volume 25, January 2025, Article 100889 <span class="pub-if">IF 7.6 · CiteScore 11.3</span></div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.ecmx.2025.100889" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.ecmx.2025.100889" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Oct 2024</div>
-      <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Impacts of digitalization on smart grids, renewable energy, and demand response: An updated review of current applications</div>
-        <div class="pub-authors">Mou Mahmood, <strong>Prangon Chowdhury</strong>, Rahbaar Yeassin, Mahmudul Hasan, Tanvir Ahmad, Nahid-Ur-Rahman Chowdhury</div>
-        <div class="pub-venue">Energy Conversion and Management: X, Elsevier · Volume 24, October 2024, Article 100790 <span class="pub-if">IF 7.6 · CiteScore 11.3</span></div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.ecmx.2024.100790" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.ecmx.2024.100790" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="journal">
-      <div class="pub-year">Jul 2024</div>
-      <div>
-        <span class="pub-type-badge badge-journal">Journal</span>
-        <div class="pub-title">Techno-economic and environmental analysis of hybrid energy systems for remote areas: A sustainable case study in Bangladesh</div>
-        <div class="pub-authors">Md. Fahid Hasan Mojumder, Tasniah Islam, <strong>Prangon Chowdhury</strong>, Mahmudul Hasan, Nusra Akter Takia, Nahid-Ur-Rahman Chowdhury, Omar Farrok</div>
-        <div class="pub-venue">Energy Conversion and Management: X, Elsevier · Volume 23, July 2024, Article 100664 <span class="pub-if">IF 7.6 · CiteScore 11.3</span></div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1016/j.ecmx.2024.100664" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1016/j.ecmx.2024.100664" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <!-- ── CONFERENCE ── newest first ── -->
-    <div class="pub-card" data-type="conference">
-      <div class="pub-year">Jul–Aug 2025</div>
-      <div>
-        <span class="pub-type-badge badge-conference">Conference</span>
-        <div class="pub-title">Optimization of Nonlinear Quadratic Economic Dispatch Problem with Transmission Losses: A Scalable Mathematical Modeling Approach</div>
-        <div class="pub-authors">Mou Mahmood, <strong>Prangon Chowdhury</strong>, Rahbaar Yeassin, Emtiaz Uddin, Md Anas Bin Alam, Nahid-Ur-Rahman Chowdhury</div>
-        <div class="pub-venue">2025 International Conference on Quantum Photonics, Artificial Intelligence, and Networking (QPAIN 2025) · Rangpur, Bangladesh · 31 July – 02 August 2025</div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1109/QPAIN66474.2025.11171795" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1109/QPAIN66474.2025.11171795" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="conference">
-      <div class="pub-year">Sep 2024</div>
-      <div>
-        <span class="pub-type-badge badge-conference">Conference</span>
-        <div class="pub-title">Feasibility assessment of an off-grid hybrid energy system for a char area in Bangladesh</div>
-        <div class="pub-authors"><strong>Prangon Chowdhury</strong>, Shamim Forhad, Mohammed Faiyaz Rahman, Israt Jahan Tasmia, Mahmudul Hasan, Nahid-Ur-Rahman Chowdhury</div>
-        <div class="pub-venue">2024 International Conference on Power, Electrical, Electronics and Industrial Applications (PEEIACON 2024) · Rajshahi University of Engineering &amp; Technology, Rajshahi, Bangladesh · September 2024</div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1109/PEEIACON63629.2024.10800194" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1109/PEEIACON63629.2024.10800194" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="conference">
-      <div class="pub-year">Sep 2024</div>
-      <div>
-        <span class="pub-type-badge badge-conference">Conference</span>
-        <div class="pub-title">Techno-economic evaluation of various hybrid energy systems optimization for rural Bangladesh</div>
-        <div class="pub-authors">Md. Fahid Hasan Mojumder, Tasniah Islam, <strong>Prangon Chowdhury</strong>, Nusra Akter Takia, Mahmudul Hasan, Nahid-Ur-Rahman Chowdhury</div>
-        <div class="pub-venue">2024 International Conference on Power, Electrical, Electronics and Industrial Applications (PEEIACON 2024) · Rajshahi University of Engineering &amp; Technology, Rajshahi, Bangladesh · September 2024</div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1109/PEEIACON63629.2024.10800667" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1109/PEEIACON63629.2024.10800667" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="conference">
-      <div class="pub-year">Mar 2024</div>
-      <div>
-        <span class="pub-type-badge badge-conference">Conference</span>
-        <div class="pub-title">Island energy autonomy: A techno-economic assessment of a virtual power plant in Bangladesh</div>
-        <div class="pub-authors"><strong>Prangon Chowdhury</strong>, Rahbaar Yeassin, Israt Jahan Tasmia, Abu M. Fuad, Mahmudul Hasan, Nahid-Ur-Rahman Chowdhury</div>
-        <div class="pub-venue">2024 International Conference on Advances in Computing, Communication, Electrical, and Smart Systems (iCACCESS 2024) · Dhaka, Bangladesh · March 2024</div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://doi.org/10.1109/iCACCESS61735.2024.10499619" target="_blank" class="pub-btn">DOI ↗</a>
-        <a href="https://doi.org/10.1109/iCACCESS61735.2024.10499619" target="_blank" class="pub-btn">PDF ↗</a>
-      </div>
-    </div>
-
-    <!-- ── THESIS ── -->
-    <div class="pub-card" data-type="thesis">
-      <div class="pub-year">2026</div>
-      <div>
-        <span class="pub-type-badge badge-thesis">M.Sc. Thesis</span>
-        <div class="pub-title">Design of a Co-Optimized Wireless Power Transfer System for Vehicle-To-Vehicle Applications</div>
-        <div class="pub-authors"><strong>Prangon Chowdhury</strong> · Supervisor: Prof. Omar Farrok</div>
-        <div class="pub-venue">Ahsanullah University of Science and Technology · Dhaka, Bangladesh</div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://www.researchgate.net" target="_blank" class="pub-btn">Book ↗</a>
-      </div>
-    </div>
-
-    <div class="pub-card" data-type="thesis">
-      <div class="pub-year">2023</div>
-      <div>
-        <span class="pub-type-badge badge-thesis">B.Sc. Thesis</span>
-        <div class="pub-title">Developing Demand Side Management Techniques for Commercial Consumers</div>
-        <div class="pub-authors"><strong>Prangon Chowdhury</strong> · Supervisor: Prof. Tareq Aziz</div>
-        <div class="pub-venue">Ahsanullah University of Science and Technology · Dhaka, Bangladesh</div>
-      </div>
-      <div class="pub-actions">
-        <a href="https://www.researchgate.net/publication/375553516_Developing_Demand_Side_Management_Techniques_for_Commercial_Consumers?_sg%5B0%5D=DaKmBDotPL-lQMjYZyGXcm6bFpCbIOkrTNB4pG4ZfIHIx-mg2dCphr4_IsLZlpNPHHACVZz6qhMvHKnkFGDwq5OLh9BAcegRYihLDczl.TS1dvUViWUdZeMRnduIKyXkVTwV5oJRqlaIethXz6ye4d00VDBQAJxFXGwwCztzHwIOh-sV01Sd6lbP7B8cp7Q&_tp=eyJjb250ZXh0Ijp7ImZpcnN0UGFnZSI6ImhvbWUiLCJwYWdlIjoicHJvZmlsZSIsInBvc2l0aW9uIjoicGFnZUNvbnRlbnQifX0" target="_blank" class="pub-btn">Book ↗</a>
-        <a href="https://www.researchgate.net/publication/375553365_Developing_Demand_Side_Management_Techniques_for_Commercial_Consumers" target="_blank" class="pub-btn">Poster ↗</a>
-      </div>
-    </div>
-
-  </div>
-</div>
-</div>
-
-<!-- ══ TRAINING ══ -->
-<div class="sec-divider"></div>
-<div style="background:var(--bg2);">
-<div class="section-wrap" id="training">
-  <div class="sec-header">
-    <h2 class="sec-title">Professional Training</h2>
-    <div class="sec-line"></div>
-  </div>
-  <div class="training-card">
-    <div class="tc-title">Professional Solar PV Power Plant Design</div>
-    <div class="tc-org">Ulterior Engineering — Dhaka, Bangladesh</div>
-    <div class="tc-period">March 2025 – May 2025</div>
-    <div class="tc-badge">ISO 21001:2018 Certified · Accredited by the National Skill Development Authority, Bangladesh</div>
-    <div class="tc-bullet">Trained in designing and conducting feasibility analysis of PV systems through real-world projects.</div>
-    <div class="tc-bullet">Developed proficiency in using advanced tools for system simulation and design.</div>
-  </div>
-</div>
-</div>
-
-<!-- ══ CONTACT ══ -->
-<div class="sec-divider"></div>
-<div style="background:var(--bg);">
-<div class="section-wrap" id="contact">
-  <div class="contact-grid">
-    <div class="contact-intro">
-      <div class="sec-header">
-        <h2 class="sec-title">Get In Touch</h2>
-      </div>
-      <p>I am open to research collaborations and academic discussions. Feel free to reach out — I try to respond within 48 hours.</p>
-      <div class="social-links">
-        <a href="mailto:prangon.aust@gmail.com" class="social-link">
-          <svg class="sl-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-          <div class="sl-info"><div class="sl-label">Email</div><div class="sl-val">prangon.aust@gmail.com</div></div>
-        </a>
-        <a href="https://www.linkedin.com/in/prangonchy-aust/" target="_blank" class="social-link">
-          <svg class="sl-icon" width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-          <div class="sl-info"><div class="sl-label">LinkedIn</div><div class="sl-val">linkedin.com/in/prangonchy-aust</div></div>
-        </a>
-        <a href="https://scholar.google.com/citations?user=YOqfydcAAAAJ&hl=en&oi=ao" target="_blank" class="social-link">
-          <svg class="sl-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 14l9-5-9-5-9 5 9 5z"/><path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
-          <div class="sl-info"><div class="sl-label">Google Scholar</div><div class="sl-val">View all publications</div></div>
-        </a>
-        <a href="#" class="social-link" id="cv-link">
-          <svg class="sl-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          <div class="sl-info"><div class="sl-label">CV</div><div class="sl-val">Download CV (PDF)</div></div>
-        </a>
-        <div class="social-link" style="cursor:default;">
-          <svg class="sl-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          <div class="sl-info"><div class="sl-label">Location</div><div class="sl-val">Dhaka, Bangladesh</div></div>
-        </div>
-      </div>
-    </div>
-
+<section id="research" aria-labelledby="research-h">
+  <h2 id="research-h">Research</h2>
+  <dl class="themes">
     <div>
-      <div class="contact-form" id="contactForm">
-        <div class="form-row">
-          <div class="field">
-            <label>Name</label>
-            <input type="text" id="f-name" placeholder="Your name" required>
-          </div>
-          <div class="field">
-            <label>Email</label>
-            <input type="email" id="f-email" placeholder="your@email.com" required>
-          </div>
-        </div>
-        <div class="field">
-          <label>Subject</label>
-          <input type="text" id="f-subject" placeholder="Research collaboration, etc." required>
-        </div>
-        <div class="field">
-          <label>Message</label>
-          <textarea id="f-message" placeholder="Your message..." required></textarea>
-        </div>
-        <div id="form-status" class="form-status"></div>
-        <button class="send-btn" id="sendBtn" onclick="sendEmail()">
-          <span id="sendLabel">Send Message →</span>
-        </button>
-      </div>
+      <dt>Converter-dominated power systems</dt>
+      <dd>Modelling and control of power-electronic converters, and their interaction with machines and networks in low-inertia grids.</dd>
     </div>
+    <div>
+      <dt>Electromagnetic transients and simulation</dt>
+      <dd>Offline and real-time simulation of power systems, with attention to model accuracy versus computational cost.</dd>
+    </div>
+    <div>
+      <dt>Electrified transport</dt>
+      <dd>Wireless power transfer, EV energy management and fuel-cell powertrain efficiency.<br><span class="cite">See [2], [5], [7], [8].</span></dd>
+    </div>
+    <div>
+      <dt>Energy system planning</dt>
+      <dd>Techno-economic and multi-criteria analysis of hybrid renewable, storage and hydrogen systems, mostly for Bangladesh and South Asia.<br><span class="cite">See [1], [9], [11], [15], [20].</span></dd>
+    </div>
+  </dl>
+</section>
+
+<section id="publications" aria-labelledby="pubs-h">
+  <h2 id="pubs-h">Publications</h2>
+  <div class="pubtools" role="group" aria-label="Filter publications">
+    <button type="button" data-filter="all" aria-pressed="true">All <span>24</span></button>
+    <button type="button" data-filter="journal" aria-pressed="false">Journal <span>20</span></button>
+    <button type="button" data-filter="conference" aria-pressed="false">Conference <span>4</span></button>
+    <button type="button" data-filter="first" aria-pressed="false">First author <span>10</span></button>
   </div>
-</div>
+  <p class="legend">My name is in bold. DOIs open the publisher’s page.</p>
+
+  <ol class="bib" id="bib">
+    <li class="grouphead" data-group="journal" aria-hidden="true">Journal articles</li>
+    <li data-type="journal" data-year="2026" data-first><p><span class="au"><b>P. Chowdhury</b>, I. J. Tasmia, T. Aziz</span>, “Optimal sizing and robust demand-aware peak shaving control of battery energy storage for commercial buildings under forecast uncertainty,” <i>Energy Conversion and Management: X</i>, <span class="meta">vol. 32, art. 102511, 2026.</span> <a class="doi" href="https://doi.org/10.1016/j.ecmx.2026.102511">doi:10.<wbr>1016/<wbr>j.<wbr>ecmx.<wbr>2026.<wbr>102511</a></p></li>
+    <li data-type="journal" data-year="2026"><p><span class="au">I. Jahan, <b>P. Chowdhury</b>, M. A. Kabir, M. M. Hasan, M. K. Hossain, O. Farrok</span>, “Simultaneous peak efficiency attainment in FCHEV powertrains: An iterative co-optimization approach,” <i>International Journal of Hydrogen Energy</i>, <span class="meta">vol. 259, art. 156684, Aug. 2026.</span> <a class="doi" href="https://doi.org/10.1016/j.ijhydene.2026.156684">doi:10.<wbr>1016/<wbr>j.<wbr>ijhydene.<wbr>2026.<wbr>156684</a></p></li>
+    <li data-type="journal" data-year="2026"><p><span class="au">M. K. Hossain, A. S. Molla, <b>P. Chowdhury</b>, F. A. Tanvir, O. Farrok</span>, “Transforming sustainable energy through microgrids: Bangladesh perspectives,” <i>Energy Conversion and Management: X</i>, <span class="meta">vol. 30, art. 101585, May 2026.</span> <a class="doi" href="https://doi.org/10.1016/j.ecmx.2026.101585">doi:10.<wbr>1016/<wbr>j.<wbr>ecmx.<wbr>2026.<wbr>101585</a></p></li>
+    <li data-type="journal" data-year="2026"><p><span class="au">R. Yeassin, <b>P. Chowdhury</b>, P. Das, E. B. Agyekum, O. Farrok, P. Kumar</span>, “Navigating towards efuel: A scientometric insight into the application of membrane reactors,” <i>Energy Conversion and Management: X</i>, <span class="meta">vol. 30, art. 101545, May 2026.</span> <a class="doi" href="https://doi.org/10.1016/j.ecmx.2026.101545">doi:10.<wbr>1016/<wbr>j.<wbr>ecmx.<wbr>2026.<wbr>101545</a></p></li>
+    <li data-type="journal" data-year="2026"><p><span class="au">S. Hasan, A. A.-M. Upam, M. Haque, <b>P. Chowdhury</b>, A. Rahman, O. Farrok</span>, “Battery management in electric vehicles: Advancements, charging standards, and associated challenges,” <i>Journal of Energy Storage</i>, <span class="meta">vol. 154, art. 121309, Apr. 2026.</span> <a class="doi" href="https://doi.org/10.1016/j.est.2026.121309">doi:10.<wbr>1016/<wbr>j.<wbr>est.<wbr>2026.<wbr>121309</a></p></li>
+    <li data-type="journal" data-year="2026"><p><span class="au">M. K. Hossain, <b>P. Chowdhury</b>, I. Nowshin, M. R. Islam, A. Al-Hysam, O. Farrok</span>, “Grid-connected inverter for photovoltaic energy harvesting: Advances in topologies and control techniques,” <i>Energy Conversion and Management: X</i>, <span class="meta">vol. 29, art. 101422, Jan. 2026.</span> <a class="doi" href="https://doi.org/10.1016/j.ecmx.2025.101422">doi:10.<wbr>1016/<wbr>j.<wbr>ecmx.<wbr>2025.<wbr>101422</a></p></li>
+    <li data-type="journal" data-year="2025" data-first><p><span class="au"><b>P. Chowdhury</b>, M. M. A. Shovon, R. Yeassin, O. Farrok</span>, “Wireless charging for electric vehicles: A review on environmental, health, technical, and policy landscape,” <i>Energy Conversion and Management: X</i>, <span class="meta">vol. 28, art. 101363, Oct. 2025.</span> <a class="doi" href="https://doi.org/10.1016/j.ecmx.2025.101363">doi:10.<wbr>1016/<wbr>j.<wbr>ecmx.<wbr>2025.<wbr>101363</a></p></li>
+    <li data-type="journal" data-year="2025"><p><span class="au">F. S. Azad, A. Rahman, S. D. Barman, <b>P. Chowdhury</b>, M. S. Ali, O. Farrok</span>, “Towards efficient energy management systems for electric vehicles: Advances in control techniques and applications,” <i>Energy Conversion and Management: X</i>, <span class="meta">vol. 28, art. 101326, Oct. 2025.</span> <a class="doi" href="https://doi.org/10.1016/j.ecmx.2025.101326">doi:10.<wbr>1016/<wbr>j.<wbr>ecmx.<wbr>2025.<wbr>101326</a></p></li>
+    <li data-type="journal" data-year="2025" data-first><p><span class="au"><b>P. Chowdhury</b>, P. Das, R. Yeassin, E. B. Agyekum, T. Alkhrissat, O. Farrok</span>, “Economic feasibility and environmental benefits of green hydrogen production in Southeast Asia using solar and wind energy,” <i>Gas Science and Engineering</i>, <span class="meta">vol. 143, art. 205741, Nov. 2025.</span> <a class="doi" href="https://doi.org/10.1016/j.jgsce.2025.205741">doi:10.<wbr>1016/<wbr>j.<wbr>jgsce.<wbr>2025.<wbr>205741</a></p></li>
+    <li data-type="journal" data-year="2025"><p><span class="au">E. B. Agyekum, F. Odoi-Yorke, T. Alkhrissat, F. L. Rashid, M. Jahangiri, <b>P. Chowdhury</b>, A. K. Hussein</span>, “Molten salt reactor neutronics and fuel cycle – review of advancements and potential future research directions,” <i>Energy Exploration &amp; Exploitation</i>, <span class="meta">vol. 44, no. 2, pp. 1083–1120, 2025.</span> <a class="doi" href="https://doi.org/10.1177/01445987251398017">doi:10.<wbr>1177/<wbr>01445987251398017</a></p></li>
+    <li data-type="journal" data-year="2025" data-first><p><span class="au"><b>P. Chowdhury</b>, T. Islam, I. J. Tasmia, N.-U.-R. Chowdhury</span>, “Power sector transformation in Bangladesh: Paving the pathways towards sustainable development,” <i>Energy Strategy Reviews</i>, <span class="meta">vol. 61, art. 101829, Sep. 2025.</span> <a class="doi" href="https://doi.org/10.1016/j.esr.2025.101829">doi:10.<wbr>1016/<wbr>j.<wbr>esr.<wbr>2025.<wbr>101829</a></p></li>
+    <li data-type="journal" data-year="2025" data-first><p><span class="au"><b>P. Chowdhury</b>, P. Das, R. Yeassin, E. B. Agyekum, M. I. Al-Maaitah, F. Odoi-Yorke</span>, “Exploring the potential of solar and wind-powered green hydrogen: Production, costs and environmental impacts in South Asia,” <i>International Journal of Hydrogen Energy</i>, <span class="meta">vol. 137, pp. 288–302, Jun. 2025.</span> <a class="doi" href="https://doi.org/10.1016/j.ijhydene.2025.05.100">doi:10.<wbr>1016/<wbr>j.<wbr>ijhydene.<wbr>2025.<wbr>05.<wbr>100</a></p></li>
+    <li data-type="journal" data-year="2025"><p><span class="au">E. B. Agyekum, M. Abdullah, F. Odoi-Yorke, A. Ameen, <b>P. Chowdhury</b>, M. A. Raza, F. L. Rashid, A. K. Hussein</span>, “A state-of-the-art review of electrolyte systems for vanadium redox flow battery – status of the technology, and future research directions,” <i>Energy Conversion and Management: X</i>, <span class="meta">vol. 27, art. 101180, Jul. 2025.</span> <a class="doi" href="https://doi.org/10.1016/j.ecmx.2025.101180">doi:10.<wbr>1016/<wbr>j.<wbr>ecmx.<wbr>2025.<wbr>101180</a></p></li>
+    <li data-type="journal" data-year="2025"><p><span class="au">E. B. Agyekum, F. Odoi-Yorke, M. Abdullah, <b>P. Chowdhury</b></span>, “Investigating the nexus between radiolysis using spent nuclear fuel and hydrogen production, with environmental safety considerations – A literature review,” <i>Nuclear Engineering and Design</i>, <span class="meta">vol. 438, art. 114048, Jul. 2025.</span> <a class="doi" href="https://doi.org/10.1016/j.nucengdes.2025.114048">doi:10.<wbr>1016/<wbr>j.<wbr>nucengdes.<wbr>2025.<wbr>114048</a></p></li>
+    <li data-type="journal" data-year="2025" data-first><p><span class="au"><b>P. Chowdhury</b>, T. Islam, E. B. Agyekum</span>, “Techno-economic and multicriteria analysis of grid-connected energy systems for hydrogen production: A case study from Bangladesh,” <i>International Journal of Hydrogen Energy</i>, <span class="meta">vol. 109, pp. 95–114, Mar. 2025.</span> <a class="doi" href="https://doi.org/10.1016/j.ijhydene.2025.02.034">doi:10.<wbr>1016/<wbr>j.<wbr>ijhydene.<wbr>2025.<wbr>02.<wbr>034</a></p></li>
+    <li data-type="journal" data-year="2025"><p><span class="au">S. Janefar, <b>P. Chowdhury</b>, R. Yeassin, M. Hasan, N.-U.-R. Chowdhury</span>, “Comparative performance evaluation of economic load dispatch using metaheuristic techniques: A practical case study for Bangladesh,” <i>Results in Engineering</i>, <span class="meta">vol. 26, art. 104720, Jun. 2025.</span> <a class="doi" href="https://doi.org/10.1016/j.rineng.2025.104720">doi:10.<wbr>1016/<wbr>j.<wbr>rineng.<wbr>2025.<wbr>104720</a></p></li>
+    <li data-type="journal" data-year="2025" data-first><p><span class="au"><b>P. Chowdhury</b>, N.-U.-R. Chowdhury, O. Farrok</span>, “Complementarity in renewable energy sources: Insights from scientometric analysis,” <i>Energy Conversion and Management: X</i>, <span class="meta">vol. 26, art. 100930, Apr. 2025.</span> <a class="doi" href="https://doi.org/10.1016/j.ecmx.2025.100930">doi:10.<wbr>1016/<wbr>j.<wbr>ecmx.<wbr>2025.<wbr>100930</a></p></li>
+    <li data-type="journal" data-year="2025" data-first><p><span class="au"><b>P. Chowdhury</b>, N. A. Mahi, R. Yeassin, N.-U.-R. Chowdhury, O. Farrok</span>, “Biomass to biofuel: Impacts and mitigation of environmental, health, and socioeconomic challenges,” <i>Energy Conversion and Management: X</i>, <span class="meta">vol. 25, art. 100889, Jan. 2025.</span> <a class="doi" href="https://doi.org/10.1016/j.ecmx.2025.100889">doi:10.<wbr>1016/<wbr>j.<wbr>ecmx.<wbr>2025.<wbr>100889</a></p></li>
+    <li data-type="journal" data-year="2024"><p><span class="au">M. Mahmood, <b>P. Chowdhury</b>, R. Yeassin, M. Hasan, T. Ahmad, N.-U.-R. Chowdhury</span>, “Impacts of digitalization on smart grids, renewable energy, and demand response: An updated review of current applications,” <i>Energy Conversion and Management: X</i>, <span class="meta">vol. 24, art. 100790, Oct. 2024.</span> <a class="doi" href="https://doi.org/10.1016/j.ecmx.2024.100790">doi:10.<wbr>1016/<wbr>j.<wbr>ecmx.<wbr>2024.<wbr>100790</a></p></li>
+    <li data-type="journal" data-year="2024"><p><span class="au">M. F. H. Mojumder, T. Islam, <b>P. Chowdhury</b>, M. Hasan, N. A. Takia, N.-U.-R. Chowdhury, O. Farrok</span>, “Techno-economic and environmental analysis of hybrid energy systems for remote areas: A sustainable case study in Bangladesh,” <i>Energy Conversion and Management: X</i>, <span class="meta">vol. 23, art. 100664, Jul. 2024.</span> <a class="doi" href="https://doi.org/10.1016/j.ecmx.2024.100664">doi:10.<wbr>1016/<wbr>j.<wbr>ecmx.<wbr>2024.<wbr>100664</a></p></li>
+
+    <li class="grouphead" data-group="conference" aria-hidden="true">Conference papers</li>
+    <li data-type="conference" data-year="2025"><p><span class="au">M. Mahmood, <b>P. Chowdhury</b>, R. Yeassin, E. Uddin, M. A. B. Alam, N.-U.-R. Chowdhury</span>, “Optimization of nonlinear quadratic economic dispatch problem with transmission losses: A scalable mathematical modeling approach,” in <i>Proc. Int. Conf. Quantum Photonics, Artificial Intelligence, and Networking (QPAIN)</i>, <span class="meta">Rangpur, Bangladesh, 2025, pp. 1–6.</span> <a class="doi" href="https://doi.org/10.1109/QPAIN66474.2025.11171795">doi:10.<wbr>1109/<wbr>QPAIN66474.<wbr>2025.<wbr>11171795</a></p></li>
+    <li data-type="conference" data-year="2024" data-first><p><span class="au"><b>P. Chowdhury</b>, S. Forhad, M. F. Rahman, I. J. Tasmia, M. Hasan, N.-U.-R. Chowdhury</span>, “Feasibility assessment of an off-grid hybrid energy system for a char area in Bangladesh,” in <i>Proc. IEEE Int. Conf. Power, Electrical, Electronics and Industrial Applications (PEEIACON)</i>, <span class="meta">Rajshahi, Bangladesh, Sep. 2024, pp. 1–5.</span> <a class="doi" href="https://doi.org/10.1109/PEEIACON63629.2024.10800194">doi:10.<wbr>1109/<wbr>PEEIACON63629.<wbr>2024.<wbr>10800194</a></p></li>
+    <li data-type="conference" data-year="2024"><p><span class="au">M. F. H. Mojumder, T. Islam, <b>P. Chowdhury</b>, N. A. Takia, M. Hasan, N.-U.-R. Chowdhury</span>, “Techno-economic evaluation of various hybrid energy systems optimization for rural Bangladesh,” in <i>Proc. IEEE PEEIACON</i>, <span class="meta">Rajshahi, Bangladesh, Sep. 2024, pp. 76–81.</span> <a class="doi" href="https://doi.org/10.1109/PEEIACON63629.2024.10800667">doi:10.<wbr>1109/<wbr>PEEIACON63629.<wbr>2024.<wbr>10800667</a></p></li>
+    <li data-type="conference" data-year="2024" data-first><p><span class="au"><b>P. Chowdhury</b>, R. Yeassin, I. J. Tasmia, A. M. Fuad, M. Hasan, N.-U.-R. Chowdhury</span>, “Island energy autonomy: A techno-economic assessment of a virtual power plant in Bangladesh,” in <i>Proc. Int. Conf. Advances in Computing, Communication, Electrical, and Smart Systems (iCACCESS)</i>, <span class="meta">Dhaka, Bangladesh, Mar. 2024, pp. 1–6.</span> <a class="doi" href="https://doi.org/10.1109/iCACCESS61735.2024.10499619">doi:10.<wbr>1109/<wbr>iCACCESS61735.<wbr>2024.<wbr>10499619</a></p></li>
+  </ol>
+
+  <h3 class="sub">Theses</h3>
+  <ul class="plain">
+    <li><b>MSc thesis</b> (AUST, 2026). “Design and analysis of a co-optimized wireless charging system for vehicle-to-vehicle applications.” Supervisor: Professor Omar Farrok.</li>
+    <li><b>BSc thesis</b> (AUST, 2023). “Developing demand side management techniques for commercial consumers.” Supervisor: Professor Tareq Aziz. <a href="https://www.researchgate.net/publication/375553516_Developing_Demand_Side_Management_Techniques_for_Commercial_Consumers">Report</a> · <a href="https://www.researchgate.net/publication/375553365_Developing_Demand_Side_Management_Techniques_for_Commercial_Consumers">Poster</a></li>
+  </ul>
+</section>
+
+<section id="training" aria-labelledby="trn-h">
+  <h2 id="trn-h">Training &amp; courses</h2>
+  <ol class="timeline">
+    <li>
+      <p class="when">Mar 2025 – May 2025</p>
+      <div>
+        <h3>Professional Solar PV Power Plant Design</h3>
+        <p class="where">Ulterior Engineering, Dhaka, Bangladesh</p>
+        <ul class="points">
+          <li>ISO 21001:2018 certified training, accredited by the National Skill Development Authority, Bangladesh</li>
+          <li>Hands-on design of on-grid and off-grid PV systems</li>
+          <li>Feasibility analysis and system optimization through real projects</li>
+        </ul>
+      </div>
+    </li>
+  </ol>
+  <h3 class="online">Online courses</h3>
+  <p class="legend">Linked titles open the certificate.</p>
+  <div class="courses">
+      <div>
+        <h3 class="sub">Power and energy</h3>
+        <ul>
+          <li><a href="https://coursera.org/share/1aacc3291dc23c00d307c515896a5bd0">Energy Production, Distribution &amp; Safety</a> <span class="by">Coursera specialization</span></li>
+          <li><a href="https://coursera.org/share/a6d5f6ff29888aae37df645eedb3a079">Renewable Energy</a> <span class="by">Coursera specialization</span></li>
+          <li><a href="https://coursera.org/share/251fd72ffe6184b62167260a51ec8570">Wind Energy</a> <span class="by">DTU, Coursera</span></li>
+          <li><a href="https://coursera.org/share/23158832d9b9047e0ed3d70954e176e3">Solar Energy Basics</a> <span class="by">SUNY, Coursera</span></li>
+          <li><a href="https://drive.google.com/file/d/1hp8I39eQWcQFvVxYv5Q5J8qbByrF8hb7/view">RE100: Introduction to Renewable Energy</a></li>
+          <li>Power Electronics Specialization <span class="by">Coursera, ongoing</span></li>
+          <li>Modeling and Control of Power Electronics Specialization <span class="by">Coursera, ongoing</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">Electronics and physics</h3>
+        <ul>
+          <li><a href="https://coursera.org/share/55e5bc18a427359eb08f8789072ed52b">Electrodynamics: An Introduction</a> <span class="by">KAIST, Coursera</span></li>
+          <li><a href="https://coursera.org/share/0851a34472aa2497b06dd0feba47c9b8">Electrodynamics: Analysis of Electric Fields</a> <span class="by">KAIST, Coursera</span></li>
+          <li><a href="https://coursera.org/share/992c78658a7e845356f0106e15720434">Electrodynamics: Electric and Magnetic Fields</a> <span class="by">KAIST, Coursera</span></li>
+          <li><a href="https://coursera.org/share/4d7a9a3f1551356e4fb0f2505b7b7cf9">Introduction to Electronics</a> <span class="by">Georgia Tech, Coursera</span></li>
+          <li><a href="https://coursera.org/share/562765dbc921ddee90cc8ba5bddd1887">Introduction to Thermodynamics: Transferring Energy from Here to There</a> <span class="by">University of Michigan, Coursera</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub">Programming and data</h3>
+        <ul>
+          <li><a href="https://coursera.org/share/4031bf7f2d39ac96186f6f7b95b97540">Programming for Everybody (Getting Started with Python)</a> <span class="by">University of Michigan, Coursera</span></li>
+          <li><a href="https://coursera.org/share/b5153cdfc4aea08f8752d9a9893e0909">Python Data Structures</a> <span class="by">University of Michigan, Coursera</span></li>
+          <li><a href="https://courses.edx.org/certificates/a4219bdf0ff545279f510f835bf9ea8f">Python Basics for Data Science</a> <span class="by">IBM, edX</span></li>
+          <li>Introduction to Data Science <span class="by">IBM, edX</span></li>
+          <li><a href="https://coursera.org/share/ec4c7e6c9040e1e7369f3653bedaa8f1">Linear Regression with NumPy and Python</a> <span class="by">Coursera</span></li>
+          <li><a href="https://coursera.org/share/9490d0542a01f2598d2b01b8b90e9843">Principal Component Analysis with NumPy</a> <span class="by">Coursera</span></li>
+          <li><a href="https://coursera.org/share/5a97ff99c98e1d5737ace069474e0576">Excel Skills for Business</a> <span class="by">Coursera specialization</span></li>
+        </ul>
+      </div>
+  </div>
+</section>
+
+<section id="service" aria-labelledby="svc-h">
+  <h2 id="svc-h">Peer review</h2>
+  <h3>Journals</h3>
+  <p class="legend">Reviewer for 23 journals since 2025, by publisher.</p>
+  <dl class="reviews">
+    <div>
+      <dt>Nature Portfolio</dt>
+      <dd>
+        <ul>
+          <li>Nature Communications</li>
+          <li>npj Climate Action</li>
+        </ul>
+      </dd>
+    </div>
+    <div>
+      <dt>Elsevier</dt>
+      <dd>
+        <ul>
+          <li>Applied Energy</li>
+          <li>International Journal of Electrical Power and Energy Systems</li>
+          <li>International Journal of Hydrogen Energy</li>
+          <li>Journal of Energy Storage</li>
+          <li>Energy Strategy Reviews</li>
+          <li>Energy Reports</li>
+          <li>Energy Conversion and Management: X</li>
+          <li>Energy Nexus</li>
+          <li>Nuclear Engineering and Design</li>
+          <li>Energy Research and Social Science</li>
+          <li>Renewable Energy Focus</li>
+        </ul>
+      </dd>
+    </div>
+    <div>
+      <dt>Springer Nature</dt>
+      <dd>
+        <ul>
+          <li>Electrical Engineering</li>
+          <li>Energy Efficiency</li>
+          <li>Energy Informatics</li>
+          <li>Discover Energy</li>
+          <li>Discover Sustainability</li>
+          <li>Sustainable Energy Research</li>
+        </ul>
+      </dd>
+    </div>
+    <div>
+      <dt>Taylor &amp; Francis</dt>
+      <dd>
+        <ul>
+          <li>International Journal of Green Energy</li>
+        </ul>
+      </dd>
+    </div>
+    <div>
+      <dt>SAGE</dt>
+      <dd>
+        <ul>
+          <li>Energy Exploration &amp; Exploitation</li>
+        </ul>
+      </dd>
+    </div>
+    <div>
+      <dt>Tech Science Press</dt>
+      <dd>
+        <ul>
+          <li>Energy Engineering</li>
+          <li>Frontiers in Heat and Mass Transfer</li>
+        </ul>
+      </dd>
+    </div>
+  </dl>
+  <h3>Conference</h3>
+  <dl class="reviews">
+    <div>
+      <dt>2025</dt>
+      <dd>8th International Conference on Mechanical, Electric, and Industrial Engineering, Taiyuan, China</dd>
+    </div>
+  </dl>
+</section>
+
+<section id="contact" aria-labelledby="contact-h" class="contact">
+  <h2 id="contact-h">Contact</h2>
+  <p>I am happy to talk about converter modelling, EMT simulation or anything in the papers above. Email is best: <a href="mailto:prangon@ece.ubc.ca">prangon@ece.ubc.ca</a>.</p>
+  <p>I am also on <a href="https://www.sciprofiles.com/profile/2321295">SciProfiles</a> and <a href="https://www.facebook.com/prangon.chowdhury21/">Facebook</a>.</p>
+</section>
+
+</main>
 </div>
 
-<footer>
-  <span>© 2026 Prangon Chowdhury. All rights reserved.</span>
-  <span>This website has been crafted for academic and scholarly purposes</span>
+<footer class="foot">
+  <p>© 2026 Prangon Chowdhury · Last updated December 2026</p>
 </footer>
 
 <script>
-/* ── THEME ── */
-function toggleTheme() {
-  document.documentElement.dataset.theme =
-    document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-}
-
-/* ── HAMBURGER ── */
-function toggleMenu() {
-  document.getElementById('hamburger').classList.toggle('open');
-  document.getElementById('navMobile').classList.toggle('open');
-}
-function closeMenu() {
-  document.getElementById('hamburger').classList.remove('open');
-  document.getElementById('navMobile').classList.remove('open');
-}
-
-/* ── GO TO TOP ── */
-const goTopBtn = document.getElementById('goTop');
-window.addEventListener('scroll', () => {
-  goTopBtn.classList.toggle('visible', window.scrollY > 400);
-}, { passive: true });
-
-/* ── NAV HIGHLIGHT ── */
-const navLinks = document.querySelectorAll('.nav-links a, .nav-mobile a');
-window.addEventListener('scroll', () => {
-  let cur = '';
-  document.querySelectorAll('[id]').forEach(s => {
-    if (window.scrollY >= s.offsetTop - 130) cur = s.id;
-  });
-  navLinks.forEach(a => {
-    a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : '';
-  });
-}, { passive: true });
-
-/* ── TABS ── */
-function switchTab(id, btn) {
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + id).classList.add('active');
-  btn.classList.add('active');
-}
-
-/* ── PUB FILTER ── */
-function filterPubs(type, btn) {
-  document.querySelectorAll('.pf-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.pub-card').forEach(card => {
-    card.style.display = (type === 'all' || card.dataset.type === type) ? 'grid' : 'none';
-  });
-}
-
-/* ── CONTACT FORM → opens email client with prefilled content ── */
-function sendEmail() {
-  const name    = document.getElementById('f-name').value.trim();
-  const email   = document.getElementById('f-email').value.trim();
-  const subject = document.getElementById('f-subject').value.trim();
-  const message = document.getElementById('f-message').value.trim();
-  const status  = document.getElementById('form-status');
-
-  if (!name || !email || !subject || !message) {
-    status.className = 'form-status error';
-    status.textContent = 'Please fill in all fields before sending.';
-    return;
+(function(){
+  var buttons = document.querySelectorAll('.pubtools button');
+  var items = document.querySelectorAll('#bib > li[data-type]');
+  var heads = document.querySelectorAll('#bib > li.grouphead');
+  items.forEach(function(li, i){ li.setAttribute('data-n', '[' + (i + 1) + ']'); });
+  function markYears(){
+    var last = null, lastType = null;
+    items.forEach(function(li){
+      if (li.hidden) return;
+      if (li.dataset.type !== lastType) { last = null; lastType = li.dataset.type; }
+      li.classList.toggle('yr', li.dataset.year !== last);
+      last = li.dataset.year;
+    });
+    heads.forEach(function(h){
+      var any = Array.prototype.some.call(items, function(li){ return !li.hidden && li.dataset.type === h.dataset.group; });
+      h.hidden = !any;
+    });
   }
-  if (!/\S+@\S+\.\S+/.test(email)) {
-    status.className = 'form-status error';
-    status.textContent = 'Please enter a valid email address.';
-    return;
-  }
-
-  const body = encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\n\n${message}`
-  );
-  const mailtoLink = `mailto:prangon.aust@gmail.com?subject=${encodeURIComponent(subject)}&body=${body}`;
-
-  window.location.href = mailtoLink;
-
-  status.className = 'form-status success';
-  status.textContent = '✓ Your email client has opened with the message pre-filled. Please send it from there.';
-}
+  markYears();
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-filter');
+      buttons.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      items.forEach(function(li){
+        var show = f === 'all' || li.dataset.type === f || (f === 'first' && li.hasAttribute('data-first'));
+        li.hidden = !show;
+      });
+      markYears();
+    });
+  });
+})();
 </script>
 </body>
 </html>
