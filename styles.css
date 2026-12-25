@@ -72,7 +72,7 @@ a:hover { color: var(--ink); }
   .margin { align-self: start; padding: 3rem 0 1rem; }
 }
 /* only pin the margin when the whole column fits on screen */
-@media (min-width: 60rem) and (min-height: 76rem) {
+@media (min-width: 60rem) and (min-height: 56rem) {
   .margin { position: sticky; top: 0; }
 }
 
@@ -113,29 +113,8 @@ h1 {
   .toc a:hover, .toc a.on { color: var(--accent-ink); }
 }
 
-.glance {
-  margin-top: 1.75rem;
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-.glance caption {
-  text-align: left;
-  font-size: 0.9rem;
-  color: var(--ink-3);
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--ink);
-}
-.glance th, .glance td { padding: 0.3rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
-.glance th { text-align: left; color: var(--ink-2); }
-.glance td { text-align: right; font-variant-numeric: tabular-nums; }
-
-.source { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--ink-3); }
-.source a { color: inherit; }
-
 /* phones: keep the header short */
 @media (max-width: 43.99rem) {
-  .glance, .source { display: none; }
   .id { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 1rem; }
   .id > div { display: contents; }
   .portrait { grid-row: 1 / 3; }
@@ -206,6 +185,11 @@ h3.sub {
 .themes .cite { font-size: 0.9rem; color: var(--ink-3); }
 
 /* ---------- publications: numbered bibliography with year rail ---------- */
+
+.metrics { display: flex; flex-wrap: wrap; gap: 0.15rem 1.5rem; margin: 0 0 1rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.metrics b { color: var(--ink); }
+.metrics .src { color: var(--ink-3); font-size: 0.9rem; align-self: center; }
+.metrics .src a { color: inherit; }
 
 .pubtools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
 .pubtools button {
