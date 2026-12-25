@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -191,7 +191,7 @@
 
 <section id="publications" aria-labelledby="pubs-h">
   <h2 id="pubs-h">Publications</h2>
-  <p class="metrics"><span><b id="cites">916</b> citations</span> <span><i>h</i>-index <b id="hindex">13</b></span> <span>i10-index <b id="i10">17</b></span> <span class="src"><a href="https://openalex.org/works?filter=author.orcid:0009-0004-1394-2993">OpenAlex</a>, <span id="asof">Dec 2026</span></span></p>
+  <p class="metrics"><span><b id="cites">957</b> citations</span> <span><i>h</i>-index <b id="hindex">13</b></span> <span>i10-index <b id="i10">16</b></span> <span class="src"><a href="https://scholar.google.com/citations?user=YOqfydcAAAAJ&amp;hl=en">Google Scholar</a>, <span id="asof">24 Dec 2026</span></span></p>
   <div class="pubtools" role="group" aria-label="Filter publications">
     <button type="button" data-filter="all" aria-pressed="true">All <span>24</span></button>
     <button type="button" data-filter="journal" aria-pressed="false">Journal <span>20</span></button>
@@ -412,23 +412,6 @@
       markYears();
     });
   });
-})();
-</script>
-<script>
-/* Live citation numbers from OpenAlex. If it cannot be reached, the saved numbers stay. */
-(function(){
-  if (!window.fetch) return;
-  fetch('https://api.openalex.org/authors/orcid:0009-0004-1394-2993?select=cited_by_count,summary_stats')
-    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function(d){
-      var s = d.summary_stats || {}, c = d.cited_by_count, h = s.h_index, i = s.i10_index;
-      if (!(c > 0) || !(h > 0) || !(i > 0)) return;
-      document.getElementById('cites').textContent = c.toLocaleString('en-CA');
-      document.getElementById('hindex').textContent = h;
-      document.getElementById('i10').textContent = i;
-      document.getElementById('asof').textContent = 'updated live';
-    })
-    .catch(function(){});
 })();
 </script>
 </body>
