@@ -87,8 +87,8 @@ a:hover { color: var(--ink); }
   object-fit: cover;
   background: var(--paper-2);
 }
-/* computers: centred, and as large as the screen height allows */
-@media (min-width: 60rem) { .portrait { display: block; margin: 0 auto; width: auto; max-width: 100%; aspect-ratio: 3 / 4; height: clamp(240px, calc(100vh - 700px), 370px); } }
+/* computers: as large as the screen height allows */
+@media (min-width: 60rem) { .portrait { display: block; width: auto; max-width: 100%; aspect-ratio: 3 / 4; height: clamp(240px, calc(100vh - 665px), 373px); } }
 
 h1 {
   font-size: 1.75rem;
@@ -99,7 +99,7 @@ h1 {
 }
 @media (min-width: 60rem) { h1 { margin-top: 1.25rem; font-size: 1.9rem; } }
 
-.role { margin: 0.35rem 0 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
+.role { text-wrap: balance; margin: 0.35rem 0 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
 .id address { margin-top: 0.6rem; font-style: normal; color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
 
 .toc { display: none; }
@@ -138,7 +138,8 @@ h1 {
 /* shorter screens: tighten it so everything fits */
 @media (min-width: 60rem) and (max-height: 65rem) {
   .margin { padding: 1.75rem 0 0.75rem; }
-  .portrait { height: clamp(176px, calc(100vh - 610px), 340px); }
+  .portrait { height: clamp(176px, calc(100vh - 475px), 373px); }
+  .toc ol { columns: 2; }
   h1 { margin-top: 0.8rem; font-size: 1.7rem; }
   .toc { margin-top: 1.1rem; }
   .toc a { padding: 0.1rem 0; }
@@ -147,12 +148,12 @@ h1 {
 }
 @media (min-width: 60rem) and (max-height: 54rem) {
   .margin { padding-top: 1.25rem; }
-  .portrait { height: clamp(104px, calc(100vh - 455px), 320px); }
+  .portrait { height: clamp(104px, calc(100vh - 420px), 373px); }
   h1 { margin-top: 0.6rem; font-size: 1.55rem; }
   .role, .id address { font-size: 0.88rem; line-height: 1.35; }
   .id address { margin-top: 0.35rem; }
   .toc { margin-top: 0.75rem; }
-  .toc ol { columns: 2; font-size: 0.88rem; }
+  .toc ol { font-size: 0.88rem; }
 }
 
 /* ---------- main column ---------- */
