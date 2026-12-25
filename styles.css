@@ -99,7 +99,8 @@ h1 {
 }
 @media (min-width: 60rem) { h1 { margin-top: 1.25rem; font-size: 1.9rem; } }
 
-.role { text-wrap: balance; margin: 0.35rem 0 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
+.role, .id address { white-space: nowrap; }
+.role { margin: 0.35rem 0 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
 .id address { margin-top: 0.6rem; font-style: normal; color: var(--ink-2); font-size: 0.95rem; line-height: 1.45; }
 
 .toc { display: none; }
@@ -130,6 +131,9 @@ h1 {
   .links li + li { margin-top: 0; }
   .links a { padding: 0.6rem 0; }
 }
+
+@media (min-width: 60rem) { .role, .id address { font-size: 0.9rem; } }
+@media (max-width: 24rem) { .portrait { width: 93px; height: 124px; } .role { font-size: clamp(0.75rem, 4vw, 0.95rem); } }
 
 /* computers: the left side stays still while the right side scrolls */
 @media (min-width: 60rem) {
