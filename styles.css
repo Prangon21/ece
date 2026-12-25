@@ -265,13 +265,28 @@ h3.sub {
 
 /* ---------- entries: logo beside text (education, jobs, training) ---------- */
 
-.entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+.entries { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.25rem; }
 .entries > li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 1.25rem; align-items: start; }
 .entries .logo { width: 56px; height: 56px; }
 .entries p { max-width: var(--measure); margin: 0; }
 .entries .where { color: var(--ink-2); }
 .entries .when { font-size: 0.92rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .entries .when + p, .entries .when + ul { margin-top: 0.5rem; }
+.entries h3 { font-size: 1.12rem; }
+.role-row { margin-top: 0.5rem; }
+.role-row + .role-row { margin-top: 1.25rem; }
+.role-row h4 { margin: 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.4; }
+.role-row p, .role-row li { font-size: 1rem; }
+.role-row .where { font-size: 0.97rem; }
+.entries .role-row .when { font-size: 0.92rem; }
+.entries .role-row .when + .where { margin-top: 0; }
+.role-row .where + p { margin-top: 0.5rem; }
+@media (min-width: 44rem) {
+  .role-row { position: relative; }
+  .role-row h4, .role-row .where { padding-right: 11rem; }
+  .role-row .when { position: absolute; top: 0.1rem; right: 0; margin: 0; }
+  .role-row .when + p { margin-top: 0.25rem; }
+}
 .entries .points { list-style: disc; margin-bottom: 0; padding-left: 1.1rem; max-width: var(--measure); }
 .entries .points li { padding: 0.1rem 0; }
 .entries .points li::marker { color: var(--accent); }
