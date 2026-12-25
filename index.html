@@ -46,11 +46,12 @@
       <tr><th scope="row">Journal articles</th><td>20</td></tr>
       <tr><th scope="row">Conference papers</th><td>4</td></tr>
       <tr><th scope="row">First-author papers</th><td>10</td></tr>
-      <tr><th scope="row">Citations (Nov 2026)</th><td>872</td></tr>
-      <tr><th scope="row"><i>h</i>-index</th><td>13</td></tr>
+      <tr><th scope="row">Citations</th><td id="cites">916</td></tr>
+      <tr><th scope="row"><i>h</i>-index</th><td id="hindex">13</td></tr>
       <tr><th scope="row">Journals reviewed for</th><td>23</td></tr>
     </tbody>
   </table>
+  <p class="source">Citations and <i>h</i>-index from <a href="https://openalex.org/works?filter=author.orcid:0009-0004-1394-2993">OpenAlex</a>, <span id="asof">Dec 2026</span></p>
 
   <ul class="links">
     <li><a href="mailto:prangon@ece.ubc.ca">prangon@ece.ubc.ca</a></li>
@@ -386,6 +387,22 @@
       markYears();
     });
   });
+})();
+</script>
+<script>
+/* Live citation numbers from OpenAlex. If it cannot be reached, the saved numbers above stay. */
+(function(){
+  if (!window.fetch) return;
+  fetch('https://api.openalex.org/authors/orcid:0009-0004-1394-2993?select=cited_by_count,summary_stats')
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(d){
+      var c = d.cited_by_count, h = d.summary_stats && d.summary_stats.h_index;
+      if (!(c > 0) || !(h > 0)) return;
+      document.getElementById('cites').textContent = c.toLocaleString('en-CA');
+      document.getElementById('hindex').textContent = h;
+      document.getElementById('asof').textContent = 'updated live';
+    })
+    .catch(function(){});
 })();
 </script>
 </body>

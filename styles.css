@@ -72,7 +72,7 @@ a:hover { color: var(--ink); }
   .margin { align-self: start; padding: 3rem 0 1rem; }
 }
 /* only pin the margin when the whole column fits on screen */
-@media (min-width: 60rem) and (min-height: 73rem) {
+@media (min-width: 60rem) and (min-height: 76rem) {
   .margin { position: sticky; top: 0; }
 }
 
@@ -129,6 +129,9 @@ h1 {
 .glance th, .glance td { padding: 0.3rem 0; border-bottom: 1px solid var(--rule); font-weight: 400; }
 .glance th { text-align: left; color: var(--ink-2); }
 .glance td { text-align: right; font-variant-numeric: tabular-nums; }
+
+.source { margin: 0.5rem 0 0; font-size: 0.85rem; color: var(--ink-3); }
+.source a { color: inherit; }
 
 .links { list-style: none; margin: 1.5rem 0 0; padding: 0; font-size: 0.9rem; }
 @media (min-width: 60rem) { .links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 1rem; } }
